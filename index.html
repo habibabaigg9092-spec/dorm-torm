@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>dorm torm</title>
+<meta name="claude:search" content="A cozy night-time guestbook and daily log set in a dorm room. The owner posts small daily updates; visitors tap a window in the building across the street and leave a note, which lights the window once approved. Dark plum and rose, with a sleeping cat, rain sound and a dim mode. Also a live blog, message wall or link-in-bio page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#25131f;--deep:#1b0d17;--card:#38202f;--ink:#f8e9e1;--soft:#d3b3b8;--rose:#f28c9d;--sky:#17303d;--lamp:#ffd3ae;--hand:Gaegu,"Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hand);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:34px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:22px;padding:8px 18px;background:#4a2b3e;font-weight:600}
+button.go{background:var(--rose);color:#2a0f1a;font-weight:800}
+button.txt{background:none;padding:8px 10px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+button[aria-pressed=true]{background:var(--lamp);color:#3a1a1f}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+input,textarea{width:100%;background:var(--deep);border:1px solid #6d4a5c;border-radius:14px;padding:11px 14px;font-size:16px}
+textarea{min-height:96px;resize:vertical}label{display:block;font-weight:600;margin:12px 0 5px}
+.words{white-space:pre-wrap;overflow-wrap:anywhere}.meta{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{position:relative;overflow:hidden;background:linear-gradient(#17303d,#4b3550);isolation:isolate}
+#lights{position:absolute;top:0;left:0;width:100%;height:64px;z-index:3;pointer-events:none}
+.bulb{animation:tw 4s ease-in-out infinite}.bulb:nth-child(even){animation-delay:-2s}@keyframes tw{50%{opacity:.45}}
+#title{position:relative;z-index:2;text-align:center;padding:68px 20px 18px}
+h1{font-size:clamp(46px,9vw,64px)}#title p{max-width:34ch;margin:6px auto 0}
+#moon{position:absolute;z-index:-1;top:74px;right:12%;width:74px;height:74px;border-radius:50%;background:#f7ead9;box-shadow:inset -12px -8px 0 #dcc8c4}
+@media(max-width:600px){#moon{width:46px;height:46px;right:22px;top:66px;box-shadow:inset -7px -5px 0 #dcc8c4}}
+#hall{position:relative;width:min(430px,calc(100% - 44px));margin:0 auto;padding:18px 16px 96px;background:linear-gradient(90deg,#74465a 82%,#5c3549 82%);border-radius:6px 6px 0 0}
+#hall::before{content:"";position:absolute;left:-10px;right:-10px;top:-9px;height:14px;background:#8f5a6b;border-radius:4px}
+#rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px}
+.win{position:relative;min-height:0;height:62px;padding:0;border-radius:5px 5px 2px 2px;background:#2b2233;box-shadow:inset 0 0 0 3px #a87583,0 5px 0 #4d2b3d;overflow:hidden;transition:background .8s;font-size:14px}
+.win::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:3px;margin-left:-1px;background:#a87583}
+.win.on{background:var(--c)}
+.win.on::before{content:"";position:absolute;bottom:3px;left:24%;width:17px;height:25px;border-radius:9px 9px 2px 2px;background:#50303f}
+.win b{position:absolute;right:5px;bottom:3px;z-index:1;min-width:20px;border-radius:10px;background:#2a0f1a;color:#fff;font-size:13px;line-height:20px}
+.win:hover{box-shadow:inset 0 0 0 3px #ffe2cf,0 5px 0 #4d2b3d}
+#rain{position:absolute;inset:-160px 0 0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s;background:repeating-linear-gradient(100deg,transparent 0 26px,#cfe3ec55 26px 27px,transparent 27px 61px);-webkit-mask:repeating-linear-gradient(#000 0 34px,transparent 34px 80px);mask:repeating-linear-gradient(#000 0 34px,transparent 34px 80px)}
+.rain #rain{opacity:.8;animation:fall .7s linear infinite}@keyframes fall{to{transform:translateY(160px)}}
+#bed{display:block;position:relative;z-index:2;width:100%;height:max(230px,28.75vw);margin-top:-84px}
+#cat{cursor:pointer}#tail{animation:tail 5s ease-in-out infinite;transform-origin:590px 118px}@keyframes tail{50%{transform:rotate(9deg)}}
+#breath{animation:br 4.5s ease-in-out infinite;transform-origin:330px 150px}@keyframes br{50%{transform:scaleY(1.025)}}
+#bar{position:relative;z-index:3;background:#8e3f58;padding:4px 16px 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#bar button:not(.go):not([aria-pressed=true]){background:#5f2740}
+#dim{position:fixed;inset:0;z-index:50;background:#0c0408;opacity:0;pointer-events:none;transition:opacity .6s}.dim #dim{opacity:.48}
+</style>
+<header id="top">
+<svg id="lights" viewBox="0 0 800 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<div id="moon"></div>
+<div id="title"><h1>dorm torm</h1><p id="hello">lil dorm's night log. Tap a window to leave a note.</p></div>
+<div id="hall"><div id="rooms"></div></div>
+<div id="rain"></div>
+<svg id="bed" viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A bed by the window with someone under the blanket, and a cat">
+<path d="M0 84H800V104H0z" fill="#c98f8c"/><path d="M0 104H800V230H0z" fill="#3d1f31"/>
+<path d="M196 96q8-46 84-42 66 0 70 46l-6 60H200z" fill="#f4ddd3"/><path d="M196 96q8-46 84-42-52 18-50 104H200z" fill="#d8b0ae"/>
+<g id="breath"><path d="M250 122q-4-42 38-42 38 2 38 44z" fill="#2c1520"/><path d="M270 126q0-30 26-30 25 2 25 32z" fill="#eab093"/><path d="M282 116q5 4 9 0M301 116q5 4 9 0" stroke="#54202c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M0 230V176Q150 168 236 132q90-18 170 0 120 34 394 16V230z" fill="#c25f77"/><path d="M0 230V206Q200 206 330 168q150 26 470 10V230z" fill="#8e3f58"/>
+<path d="M236 132q90-18 170 0l-6 18q-80-16-158 0z" fill="#f0c3bd"/></g>
+<path d="M300 128l32-6 8 44-32 6z" fill="#1c0f18"/><path d="M304 131l25-5" stroke="#cfeaf2" stroke-width="4"/>
+<g transform="translate(-76 0)"><g id="cat" role="button" tabindex="0" aria-label="Pet the cat"><path d="M500 60H680V160H500z" fill="transparent"/>
+<path id="tail" d="M592 134q42 10 46-14 0-14-14-10" fill="none" stroke="#efe3dc" stroke-width="13" stroke-linecap="round"/>
+<path d="M508 142q-2-46 48-48 48 2 50 48-50 12-98 0z" fill="#fff3ea"/><path d="M560 94q44 4 46 48-20 5-40 6 12-26-6-54z" fill="#d9a08c"/>
+<path d="M498 118l2-28 16 10q10-4 20 0l15-10 3 28q0 24-28 24t-28-24z" fill="#fff3ea"/><path d="M536 100l15-10 3 28q-14-2-18-18z" fill="#d9a08c"/>
+<path d="M508 120q5 5 10 0M532 120q5 5 10 0M523 127l3 3 3-3" stroke="#54202c" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<text id="purr" x="560" y="74" text-anchor="middle" fill="#ffe9da" font-family="Gaegu,cursive" font-size="26"></text></g>
+</svg>
+<div id="bar"><button class="go" id="leave">Leave a note</button><button id="rainB" aria-pressed="false">Rain sounds</button><button id="dimB" aria-pressed="false">Dim the page</button></div>
+</header><div id="dim"></div>
+
+<style>
+main{max-width:1080px;margin:auto;padding:36px 20px 56px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+#preview{background:var(--lamp);color:#3a1a1f;text-align:center;padding:9px 20px;font-size:15px}
+.day{font:700 23px/1.2 var(--hand);color:var(--rose);margin:26px 0 4px}
+.post{padding:14px 0;border-bottom:1px dashed #6d4a5c}.post .words{font-size:18px}
+.note{margin-top:14px;padding:14px 16px;border-radius:4px 16px 16px;background:var(--c,#ffd3ae);color:#321520}
+.note .words{font:700 21px/1.25 var(--hand)}.note .meta{color:#5a3040;margin-top:6px}.note button{background:#321520;color:#fff}
+#desk{grid-column:1/-1;background:var(--card);border-radius:24px;padding:22px}
+.empty{color:var(--soft);padding:18px 0}
+footer{background:var(--deep);text-align:center;padding:22px 20px 34px}
+dialog{width:min(460px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:0;border-radius:26px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#12060eb8}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+fieldset{border:0;padding:0;margin:14px 0;display:flex;gap:10px;flex-wrap:wrap}legend{font-weight:600;margin-bottom:6px}
+.sw{margin:0;position:relative;width:44px;height:44px}.sw input{position:absolute;inset:0;opacity:0;height:44px;margin:0;cursor:pointer}.sw span{display:block;height:44px;border-radius:50%;background:var(--c)}.sw :checked+span{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.sw :focus-visible+span{outline:3px solid var(--lamp);outline-offset:7px}
+#toast{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--lamp);color:#3a1a1f;border-radius:20px;padding:12px 20px;font-weight:600}
+</style>
+<div id="preview" hidden>Preview with sample posts. What you add here stays on this device.</div>
+<main>
+<section id="desk" hidden><div class="head"><h2>Your desk</h2><button class="txt" id="out">Leave desk</button></div>
+<form id="postF"><label for="postT">What happened today?</label><textarea id="postT" maxlength="1000" required></textarea><div class="row" style="margin-top:10px"><button class="go">Post update</button></div></form>
+<h3 style="font-size:26px;margin-top:24px">Knocking at the door</h3><div id="pend"></div></section>
+<section><h2>Daily updates</h2><div id="posts"><p class="empty">Opening the door...</p></div></section>
+<section><h2>Notes from the neighbours</h2><div id="notes"></div></section>
+</main>
+<footer><p class="meta">Notes appear after lil dorm lets them in.</p><button class="txt" id="door">I'm lil dorm</button></footer>
+
+<dialog id="room" aria-labelledby="roomH"><div class="head"><h2 id="roomH">Room</h2><button class="txt" data-x>Close</button></div><div id="inside"></div>
+<form id="noteF"><label for="noteT">Your note</label><textarea id="noteT" maxlength="280" required placeholder="say hi, confess something, recommend a song"></textarea>
+<label for="noteN">Name (optional)</label><input id="noteN" maxlength="24" autocomplete="off" placeholder="anonymous">
+<fieldset id="cols"><legend>Light colour</legend></fieldset><button class="go">Knock and leave it</button></form></dialog>
+<dialog id="login" aria-labelledby="logH"><div class="head"><h2 id="logH">Unlock your desk</h2><button class="txt" data-x>Close</button></div>
+<form id="logF"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><div style="margin-top:16px"><button class="go">Unlock</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+// ===== PASTE YOUR TWO SUPABASE VALUES HERE TO GO LIVE =====
+const SUPABASE_URL = "https://hwhiadjkgehfmtudkyla.supabase.co";
+const SUPABASE_KEY = "sb_publishable_oztf0X5qeoL0H47MG_bUsA_NliovYSP";   // the public "publishable" (or "anon") key, NEVER the secret one
+// ==========================================================
+{
+const $=i=>document.getElementById(i),COL=["#ffd3ae","#f9a8b4","#a9d6e5","#d9bff0","#f7eccb"],LIVE=!!(SUPABASE_URL&&SUPABASE_KEY);
+let S={posts:[],notes:[]},owner=false,slot=0,tt,store;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=m=>{$("toast").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4500)};
+const num=s=>(4-Math.floor(s/5))*100+s%5+1,col=n=>COL[n.color]||COL[0];
+const when=d=>new Date(d).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const day=d=>{const a=new Date(d),b=new Date(),y=new Date();y.setDate(y.getDate()-1);return a.toDateString()===b.toDateString()?"Today":a.toDateString()===y.toDateString()?"Yesterday":a.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})};
+
+function local(){
+  const K="dormtorm-preview",ago=h=>new Date(Date.now()-h*36e5).toISOString();let d;
+  try{d=JSON.parse(localStorage.getItem(K))}catch{}
+  d=d||{posts:[{id:1,body:"made noodles at midnight again. no regrets, one burnt tongue",created_at:ago(1)},{id:2,body:"roommate is asleep so I am typing this very quietly",created_at:ago(3)},{id:3,body:"did laundry! (it is still in the machine)",created_at:ago(27)}],
+  notes:[{id:4,room:7,name:"3am person",body:"why are we both awake",color:0,approved:true,created_at:ago(2)},{id:5,room:13,name:"",body:"your cat runs this place",color:1,approved:true,created_at:ago(5)},{id:6,room:4,name:"next door",body:"save me some noodles",color:2,approved:true,created_at:ago(1)},{id:7,room:16,name:"moon",body:"go to sleep!!",color:3,approved:true,created_at:ago(8)}]};
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch{}},row=o=>({id:Date.now(),created_at:new Date().toISOString(),...o});
+  return{load:async()=>structuredClone(d),addPost:async body=>{d.posts.unshift(row({body}));save()},addNote:async n=>{d.notes.unshift(row({...n,approved:false}));save()},
+  approve:async id=>{d.notes.find(n=>n.id===id).approved=true;save()},del:async(t,id)=>{d[t]=d[t].filter(x=>x.id!==id);save()}};
+}
+async function live(){
+  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+  const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),q=async p=>{const{data,error}=await p;if(error)throw error;return data};
+  const isOwner=async()=>!!(await sb.auth.getSession()).data.session&&await q(sb.rpc("is_owner"));
+  sb.channel("dorm").on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>refresh()).on("postgres_changes",{event:"*",schema:"public",table:"notes"},()=>refresh()).subscribe();
+  setInterval(()=>document.hidden||refresh(),60000);
+  owner=await isOwner().catch(()=>false);
+  const get=(t,n)=>q(sb.from(t).select("*").order("created_at",{ascending:false}).limit(n));
+  return{load:async()=>{const[posts,notes]=await Promise.all([get("posts",100),get("notes",400)]);return{posts,notes}},
+  addPost:body=>q(sb.from("posts").insert({body})),addNote:n=>q(sb.from("notes").insert(n)),approve:id=>q(sb.from("notes").update({approved:true}).eq("id",id)),del:(t,id)=>q(sb.from(t).delete().eq("id",id)),
+  login:async(email,password)=>{await q(sb.auth.signInWithPassword({email,password}));if(!await isOwner()){await sb.auth.signOut();throw Error("not owner")}},logout:()=>sb.auth.signOut()};
+}
+async function refresh(){try{S=await store.load();draw()}catch(e){console.error(e);if(!S.posts.length)$("posts").replaceChildren(el("p","empty","Couldn't load the updates. Check your connection and refresh."));else say("Couldn't refresh just now.")}}
+async function act(f,ok){try{await f();if(ok)say(ok);await refresh();return true}catch(e){console.error(e);say("That didn't work. Try again in a moment.");return false}}
+const btn=(t,f,c)=>{const b=el("button",c,t);b.type="button";b.onclick=f;return b};
+const del=(t,id)=>{const b=btn("Delete",()=>{if(b.dataset.s)act(()=>store.del(t,id));else{b.dataset.s=1;b.textContent="Tap again to delete"}});return b};
+function noteEl(n,pending){const d=el("div","note");d.style.setProperty("--c",col(n));d.append(el("p","words",n.body),el("p","meta",`${n.name||"anonymous"}, room ${num(n.room)}, ${day(n.created_at).toLowerCase()} ${when(n.created_at)}`));
+  if(owner){const r=el("div","row");r.style.marginTop="10px";if(pending)r.append(btn("Let it in",()=>act(()=>store.approve(n.id),"The light is on.")));r.append(del("notes",n.id));d.append(r)}return d}
+function inside(){const l=S.notes.filter(n=>n.approved&&n.room===slot);$("roomH").textContent="Room "+num(slot);$("inside").replaceChildren(...(l.length?l.map(n=>noteEl(n)):[el("p","empty","Nobody's home yet. Leave a note and turn the light on.")]))}
+function draw(){
+  const ok=S.notes.filter(n=>n.approved),pend=S.notes.filter(n=>!n.approved);
+  [...$("rooms").children].forEach((b,i)=>{const l=ok.filter(n=>n.room===i);b.classList.toggle("on",!!l.length);b.replaceChildren();if(l.length){b.style.setProperty("--c",col(l[0]));if(l.length>1)b.append(el("b","",l.length))}b.setAttribute("aria-label",`Room ${num(i)}, ${l.length?l.length+(l.length>1?" notes":" note"):"dark"}`)});
+  const out=[];let last;for(const p of S.posts){const d=day(p.created_at);if(d!==last)out.push(el("h3","day",last=d));const a=el("article","post");a.append(el("p","words",p.body),el("p","meta",when(p.created_at)));if(owner)a.append(del("posts",p.id));out.push(a)}
+  $("posts").replaceChildren(...(out.length?out:[el("p","empty","Nothing yet tonight. The kettle's on, come back soon.")]));
+  $("notes").replaceChildren(...(ok.length?ok.map(n=>noteEl(n)):[el("p","empty","All the windows are dark. Be the first light.")]));
+  $("pend").replaceChildren(...(pend.length?pend.map(n=>noteEl(n,1)):[el("p","empty","No one is waiting.")]));
+  $("desk").hidden=!owner;$("door").hidden=owner;if($("room").open)inside();
+}
+const open=i=>{slot=i;inside();$("room").showModal();$("room").scrollTop=0};
+$("rooms").append(...Array.from({length:20},(_,i)=>btn("",()=>open(i),"win")));
+$("cols").insertAdjacentHTML("beforeend",COL.map((c,i)=>`<label class="sw" style="--c:${c}"><input type="radio" name="col" id="col${i}" value="${i}" aria-label="${["Peach","Pink","Blue","Lilac","Cream"][i]}"${i?"":" checked"}><span></span></label>`).join(""));
+$("lights").innerHTML='<path d="M0 8Q100 54 200 14T400 14T600 14T800 8" fill="none" stroke="#2a1522" stroke-width="3"/>'+Array.from({length:17},(_,i)=>`<circle class="bulb" r="6" fill="${COL[i%5]}"/>`).join("");
+{const p=$("lights").querySelector("path"),L=p.getTotalLength();$("lights").querySelectorAll("circle").forEach((c,i)=>{const q=p.getPointAtLength(L*(i+.5)/17);c.setAttribute("cx",q.x);c.setAttribute("cy",q.y+7)})}
+{const h=new Date().getHours(),t=when(new Date());$("hello").textContent=h<5?`It's ${t} and you're still up. Tap a window to leave a note.`:h>=20?`It's ${t}. Get under the blanket and tap a window to leave a note.`:"lil dorm's night log. Tap a window to leave a note."}
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("leave").onclick=()=>{const free=[...Array(20).keys()].filter(i=>!S.notes.some(n=>n.room===i)),l=free.length?free:[...Array(20).keys()];open(l[Math.floor(Math.random()*l.length)])};
+let sent=0;
+$("noteF").onsubmit=async e=>{e.preventDefault();const b=e.submitter,body=$("noteT").value.trim();if(!body)return say("Write something first.");if(Date.now()-sent<20000)return say("Give it a few seconds before the next one.");
+  b.disabled=true;if(await act(()=>store.addNote({room:slot,name:$("noteN").value.trim(),body,color:+document.querySelector("[name=col]:checked").value}),"Knock knock. Your light turns on once lil dorm lets it in.")){sent=Date.now();$("noteT").value="";$("room").close()}b.disabled=false};
+$("postF").onsubmit=async e=>{e.preventDefault();const b=e.submitter,v=$("postT").value.trim();if(!v)return;b.disabled=true;if(await act(()=>store.addPost(v),"Posted."))$("postT").value="";b.disabled=false};
+$("door").onclick=()=>{if(LIVE)$("login").showModal();else{owner=true;draw();$("desk").scrollIntoView()}};
+$("out").onclick=async()=>{owner=false;if(LIVE)await store.logout();refresh()};
+$("logF").onsubmit=async e=>{e.preventDefault();try{await store.login($("em").value,$("pw").value);owner=true;$("login").close();await refresh();$("desk").scrollIntoView()}catch{say("That email or password didn't work.")}$("pw").value=""};
+$("dimB").onclick=()=>$("dimB").setAttribute("aria-pressed",document.body.classList.toggle("dim"));
+let ac,gain;$("rainB").onclick=()=>{const on=document.body.classList.toggle("rain");$("rainB").setAttribute("aria-pressed",on);
+  try{if(!ac){ac=new AudioContext();const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=(v+.04*(Math.random()*2-1))/1.02;d[i]=v*2.6+(Math.random()*2-1)*.05}const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.loop=true;f.type="lowpass";f.frequency.value=2200;gain=ac.createGain();gain.gain.value=0;s.connect(f).connect(gain).connect(ac.destination);s.start()}
+  ac.resume();gain.gain.setTargetAtTime(on?.35:0,ac.currentTime,.5)}catch(e){console.error(e)}};
+let pc=0,pt;const pet=()=>{$("purr").textContent=["purrr","mrrp?","five more minutes","zzz"][pc++%4];clearTimeout(pt);pt=setTimeout(()=>$("purr").textContent="",1800)};
+$("cat").onclick=pet;$("cat").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pet()}};
+(async()=>{$("preview").hidden=LIVE;try{store=LIVE?await live():local();await refresh()}catch(e){console.error(e);$("posts").replaceChildren(el("p","empty","Couldn't reach the dorm. Refresh to try again."))}})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,ids=['noteT','noteN','postT'];addEventListener('input',()=>h?.snapshot(()=>({f:ids.map(i=>[i,v($(i))])})),true);h?.ready(d=>d.f?.forEach(([i,b])=>{if(b)$(i).value=b}))</script>
+</body></html>
