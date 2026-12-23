@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>dorm torm</title>
-<meta name="claude:search" content="A cozy night-time guestbook and daily log set in a dorm room. The owner posts small daily updates; visitors tap a window in the building across the street and leave a note, which lights the window once approved. Dark plum and rose, with a sleeping cat, rain sound and a dim mode. Also a live blog, message wall or link-in-bio page.">
+<meta name="claude:search" content="A cozy night-time guestbook and daily log set in a dorm room. The owner posts small daily updates; visitors tap a window in the building across the street and leave a note, which lights the window once approved. Dark plum and rose, with photos, replies, a mood and song of the day, seasonal weather, a sleeping cat, rain sound and a dim mode. Also a live blog, message wall or link-in-bio page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +40,15 @@ h1{font-size:clamp(46px,9vw,64px)}#title p{max-width:34ch;margin:6px auto 0}
 .win.on::before{content:"";position:absolute;bottom:3px;left:24%;width:17px;height:25px;border-radius:9px 9px 2px 2px;background:#50303f}
 .win b{position:absolute;right:5px;bottom:3px;z-index:1;min-width:20px;border-radius:10px;background:#2a0f1a;color:#fff;font-size:13px;line-height:20px}
 .win:hover{box-shadow:inset 0 0 0 3px #ffe2cf,0 5px 0 #4d2b3d}
+#sky{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;top:-20px;left:var(--x);width:var(--s);height:var(--s);animation:drop var(--t) linear var(--d) infinite}
+@keyframes drop{to{transform:translate(var(--w),760px) rotate(400deg)}}
+.winter #sky i{background:#fff;border-radius:50%}.spring #sky i{background:#f9b4c3;border-radius:80% 0 80% 20%}.autumn #sky i{background:#e08a55;border-radius:0 80% 10% 80%}
+.summer #sky i{top:var(--y);background:#f6eb9a;border-radius:50%;animation:fly var(--t) ease-in-out var(--d) infinite}@keyframes fly{0%,100%{opacity:0}50%{opacity:1;transform:translate(var(--w),-40px)}}
+.winter #top{background:linear-gradient(#1b3a4d,#56607d)}.spring #top{background:linear-gradient(#2a3153,#7a4a68)}.autumn #top{background:linear-gradient(#2b2338,#73403f)}
+#snow{display:none;position:absolute;left:-14px;top:-20px;width:calc(100% + 28px);height:26px}.winter #snow,.winter .sill{display:block}.sill{display:none}
+#radio{order:1;flex:1 0 100%;display:flex;justify-content:center;margin-top:6px}#radio>div{display:flex;align-items:center;gap:14px;max-width:440px;background:#5f2740;border-radius:18px;padding:10px 18px 10px 12px}
+#radio svg{flex:none;width:58px;height:46px}#radio p{overflow-wrap:anywhere}#radio a{color:var(--lamp)}
 #rain{position:absolute;inset:-160px 0 0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s;background:repeating-linear-gradient(100deg,transparent 0 26px,#cfe3ec55 26px 27px,transparent 27px 61px);-webkit-mask:repeating-linear-gradient(#000 0 34px,transparent 34px 80px);mask:repeating-linear-gradient(#000 0 34px,transparent 34px 80px)}
 .rain #rain{opacity:.8;animation:fall .7s linear infinite}@keyframes fall{to{transform:translateY(160px)}}
 #bed{display:block;position:relative;z-index:2;width:100%;height:max(230px,28.75vw);margin-top:-84px}
@@ -53,10 +62,11 @@ h1{font-size:clamp(46px,9vw,64px)}#title p{max-width:34ch;margin:6px auto 0}
 <svg id="lights" viewBox="0 0 800 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <div id="moon"></div>
 <div id="title"><h1>dorm torm</h1><p id="hello">lil dorm's night log. Tap a window to leave a note.</p></div>
-<div id="hall"><div id="rooms"></div></div>
+<div id="sky" aria-hidden="true"></div>
+<div id="hall"><svg id="snow" viewBox="0 0 440 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q40-4 90 8T190 6 300 8 440 12V18q-12 12-24 0-18-2-30 4-14 6-28-4H150q-14 10-26 0H60q-16 14-30 0H0z" fill="#fff"/></svg><div id="rooms"></div></div>
 <div id="rain"></div>
 <svg id="bed" viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A bed by the window with someone under the blanket, and a cat">
-<path d="M0 84H800V104H0z" fill="#c98f8c"/><path d="M0 104H800V230H0z" fill="#3d1f31"/>
+<path d="M0 84H800V104H0z" fill="#c98f8c"/><path d="M0 104H800V230H0z" fill="#3d1f31"/><path class="sill" d="M0 86Q60 70 140 80T330 78 520 80 680 76 800 84V90H0z" fill="#fff"/>
 <path d="M196 96q8-46 84-42 66 0 70 46l-6 60H200z" fill="#f4ddd3"/><path d="M196 96q8-46 84-42-52 18-50 104H200z" fill="#d8b0ae"/>
 <g id="breath"><path d="M250 122q-4-42 38-42 38 2 38 44z" fill="#2c1520"/><path d="M270 126q0-30 26-30 25 2 25 32z" fill="#eab093"/><path d="M282 116q5 4 9 0M301 116q5 4 9 0" stroke="#54202c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 <path d="M0 230V176Q150 168 236 132q90-18 170 0 120 34 394 16V230z" fill="#c25f77"/><path d="M0 230V206Q200 206 330 168q150 26 470 10V230z" fill="#8e3f58"/>
@@ -69,7 +79,7 @@ h1{font-size:clamp(46px,9vw,64px)}#title p{max-width:34ch;margin:6px auto 0}
 <path d="M508 120q5 5 10 0M532 120q5 5 10 0M523 127l3 3 3-3" stroke="#54202c" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
 <text id="purr" x="560" y="74" text-anchor="middle" fill="#ffe9da" font-family="Gaegu,cursive" font-size="26"></text></g>
 </svg>
-<div id="bar"><button class="go" id="leave">Leave a note</button><button id="rainB" aria-pressed="false">Rain sounds</button><button id="dimB" aria-pressed="false">Dim the page</button></div>
+<div id="bar"><div id="radio" hidden><div><svg viewBox="0 0 58 46" aria-hidden="true"><path d="M14 12L40 1" stroke="#ffd3ae" stroke-width="2.5"/><rect x="2" y="11" width="54" height="33" rx="7" fill="#f28c9d"/><path d="M2 36h54v1a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7z" fill="#cf6a7e"/><circle cx="18" cy="26" r="10" fill="#3d1f31"/><circle cx="18" cy="26" r="4" fill="#8e3f58"/><rect x="33" y="17" width="18" height="8" rx="2" fill="#ffe9da"/><circle cx="37" cy="32" r="3" fill="#3d1f31"/><circle cx="47" cy="32" r="3" fill="#3d1f31"/></svg><div><p id="moodO"></p><p id="songO"></p></div></div></div><button class="go" id="leave">Leave a note</button><button id="rainB" aria-pressed="false">Rain sounds</button><button id="dimB" aria-pressed="false">Dim the page</button></div>
 </header><div id="dim"></div>
 
 <style>
@@ -80,6 +90,11 @@ main{max-width:1080px;margin:auto;padding:36px 20px 56px;display:grid;grid-templ
 .post{padding:14px 0;border-bottom:1px dashed #6d4a5c}.post .words{font-size:18px}
 .note{margin-top:14px;padding:14px 16px;border-radius:4px 16px 16px;background:var(--c,#ffd3ae);color:#321520}
 .note .words{font:700 21px/1.25 var(--hand)}.note .meta{color:#5a3040;margin-top:6px}.note button{background:#321520;color:#fff}
+img{display:block;max-width:100%;max-height:560px;border-radius:16px;margin:10px 0}
+.reply{margin-top:10px;padding:9px 12px;border-radius:14px 14px 4px 14px;background:#321520;color:#fbe9e2}.reply b{font-size:14px;color:#f9a8b4}.reply p{overflow-wrap:anywhere;white-space:pre-wrap}
+select{font:inherit;color:inherit;width:100%;min-height:46px;background:var(--deep);border:1px solid #6d4a5c;border-radius:14px;padding:8px 12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 16px}h3.sub{font-size:26px;margin-top:28px}
+#photo{padding:8px}#photo::file-selector-button{font:inherit;border:0;border-radius:14px;padding:6px 12px;margin-right:10px;background:#5b364b;color:var(--ink)}
 #desk{grid-column:1/-1;background:var(--card);border-radius:24px;padding:22px}
 .empty{color:var(--soft);padding:18px 0}
 footer{background:var(--deep);text-align:center;padding:22px 20px 34px}
@@ -92,12 +107,13 @@ fieldset{border:0;padding:0;margin:14px 0;display:flex;gap:10px;flex-wrap:wrap}l
 <div id="preview" hidden>Preview with sample posts. What you add here stays on this device.</div>
 <main>
 <section id="desk" hidden><div class="head"><h2>Your desk</h2><button class="txt" id="out">Leave desk</button></div>
-<form id="postF"><label for="postT">What happened today?</label><textarea id="postT" maxlength="1000" required></textarea><div class="row" style="margin-top:10px"><button class="go">Post update</button></div></form>
-<h3 style="font-size:26px;margin-top:24px">Knocking at the door</h3><div id="pend"></div></section>
+<form id="postF"><label for="postT">What happened today?</label><textarea id="postT" maxlength="1000" required></textarea><label for="photo">Photo (optional)</label><input id="photo" type="file" accept="image/*"><div class="row" style="margin-top:10px"><button class="go">Post update</button></div></form>
+<h3 class="sub">By your bed</h3><form id="tonF"><div class="two"><div><label for="mood">Mood of the day</label><input id="mood" maxlength="60" placeholder="sleepy but happy"></div><div><label for="song">Song of the day</label><input id="song" maxlength="100" placeholder="song name, artist"></div><div><label for="link">Song link (optional)</label><input id="link" type="url" maxlength="300" placeholder="https://"></div><div><label for="season">Outside the window</label><select id="season"><option value="auto">Match the real season</option><option value="winter">Winter snow</option><option value="spring">Spring petals</option><option value="summer">Summer fireflies</option><option value="autumn">Autumn leaves</option></select></div></div><button class="go" style="margin-top:12px">Save</button></form>
+<h3 class="sub">Knocking at the door</h3><div id="pend"></div></section>
 <section><h2>Daily updates</h2><div id="posts"><p class="empty">Opening the door...</p></div></section>
 <section><h2>Notes from the neighbours</h2><div id="notes"></div></section>
 </main>
-<footer><p class="meta">Notes appear after lil dorm lets them in.</p><button class="txt" id="door">I'm lil dorm</button></footer>
+<footer><p class="meta">Notes appear after she lets them in.</p><button class="txt" id="door">I'm habiba</button></footer>
 
 <dialog id="room" aria-labelledby="roomH"><div class="head"><h2 id="roomH">Room</h2><button class="txt" data-x>Close</button></div><div id="inside"></div>
 <form id="noteF"><label for="noteT">Your note</label><textarea id="noteT" maxlength="280" required placeholder="say hi, confess something, recommend a song"></textarea>
@@ -105,16 +121,17 @@ fieldset{border:0;padding:0;margin:14px 0;display:flex;gap:10px;flex-wrap:wrap}l
 <fieldset id="cols"><legend>Light colour</legend></fieldset><button class="go">Knock and leave it</button></form></dialog>
 <dialog id="login" aria-labelledby="logH"><div class="head"><h2 id="logH">Unlock your desk</h2><button class="txt" data-x>Close</button></div>
 <form id="logF"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><div style="margin-top:16px"><button class="go">Unlock</button></div></form></dialog>
+<dialog id="replyD" aria-labelledby="repH"><div class="head"><h2 id="repH">Reply</h2><button class="txt" data-x>Close</button></div><p id="repQ" class="words meta"></p>
+<form id="repF"><label for="repT">Your reply</label><textarea id="repT" maxlength="280"></textarea><p class="meta">Everyone can see it. Save it empty to remove a reply.</p><button class="go" style="margin-top:12px">Save reply</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
+<!-- your Supabase address and key live in config.js, so this file never needs editing -->
+<script src="config.js"></script>
 <script>
-// ===== PASTE YOUR TWO SUPABASE VALUES HERE TO GO LIVE =====
-const SUPABASE_URL = "https://hwhiadjkgehfmtudkyla.supabase.co";
-const SUPABASE_KEY = "sb_publishable_oztf0X5qeoL0H47MG_bUsA_NliovYSP";   // the public "publishable" (or "anon") key, NEVER the secret one
-// ==========================================================
 {
+const {url:SUPABASE_URL="",key:SUPABASE_KEY=""}=window.DORM||{};
 const $=i=>document.getElementById(i),COL=["#ffd3ae","#f9a8b4","#a9d6e5","#d9bff0","#f7eccb"],LIVE=!!(SUPABASE_URL&&SUPABASE_KEY);
-let S={posts:[],notes:[]},owner=false,slot=0,tt,store;
+let S={posts:[],notes:[],tonight:{}},replying=null,owner=false,slot=0,tt,store;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const say=m=>{$("toast").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4500)};
 const num=s=>(4-Math.floor(s/5))*100+s%5+1,col=n=>COL[n.color]||COL[0];
@@ -126,8 +143,9 @@ function local(){
   try{d=JSON.parse(localStorage.getItem(K))}catch{}
   d=d||{posts:[{id:1,body:"made noodles at midnight again. no regrets, one burnt tongue",created_at:ago(1)},{id:2,body:"roommate is asleep so I am typing this very quietly",created_at:ago(3)},{id:3,body:"did laundry! (it is still in the machine)",created_at:ago(27)}],
   notes:[{id:4,room:7,name:"3am person",body:"why are we both awake",color:0,approved:true,created_at:ago(2)},{id:5,room:13,name:"",body:"your cat runs this place",color:1,approved:true,created_at:ago(5)},{id:6,room:4,name:"next door",body:"save me some noodles",color:2,approved:true,created_at:ago(1)},{id:7,room:16,name:"moon",body:"go to sleep!!",color:3,approved:true,created_at:ago(8)}]};
+  d.tonight=d.tonight||{mood:"sleepy but happy",song:"rain on the window, 10 hours",link:"",season:"auto"};
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch{}},row=o=>({id:Date.now(),created_at:new Date().toISOString(),...o});
-  return{load:async()=>structuredClone(d),addPost:async body=>{d.posts.unshift(row({body}));save()},addNote:async n=>{d.notes.unshift(row({...n,approved:false}));save()},
+  return{load:async()=>structuredClone(d),addPost:async(body,b)=>{let photo=null;if(b)photo=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});d.posts.unshift(row({body,photo}));save()},src:p=>p,reply:async(id,reply)=>{d.notes.find(n=>n.id===id).reply=reply;save()},tonight:async t=>{d.tonight=t;save()},addNote:async n=>{d.notes.unshift(row({...n,approved:false}));save()},
   approve:async id=>{d.notes.find(n=>n.id===id).approved=true;save()},del:async(t,id)=>{d[t]=d[t].filter(x=>x.id!==id);save()}};
 }
 async function live(){
@@ -135,11 +153,13 @@ async function live(){
   const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),q=async p=>{const{data,error}=await p;if(error)throw error;return data};
   const isOwner=async()=>!!(await sb.auth.getSession()).data.session&&await q(sb.rpc("is_owner"));
   sb.channel("dorm").on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>refresh()).on("postgres_changes",{event:"*",schema:"public",table:"notes"},()=>refresh()).subscribe();
+  sb.channel("bed").on("postgres_changes",{event:"*",schema:"public",table:"tonight"},()=>refresh()).subscribe();
   setInterval(()=>document.hidden||refresh(),60000);
   owner=await isOwner().catch(()=>false);
   const get=(t,n)=>q(sb.from(t).select("*").order("created_at",{ascending:false}).limit(n));
-  return{load:async()=>{const[posts,notes]=await Promise.all([get("posts",100),get("notes",400)]);return{posts,notes}},
-  addPost:body=>q(sb.from("posts").insert({body})),addNote:n=>q(sb.from("notes").insert(n)),approve:id=>q(sb.from("notes").update({approved:true}).eq("id",id)),del:(t,id)=>q(sb.from(t).delete().eq("id",id)),
+  return{load:async()=>{const[posts,notes,t]=await Promise.all([get("posts",100),get("notes",400),sb.from("tonight").select("*").eq("id",1).maybeSingle()]);return{posts,notes,tonight:t.data||{}}},
+  addPost:async(body,b)=>{if(!b)return q(sb.from("posts").insert({body}));const photo=Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg";await q(sb.storage.from("photos").upload(photo,b,{contentType:"image/jpeg",cacheControl:"31536000"}));try{await q(sb.from("posts").insert({body,photo}))}catch(e){await sb.storage.from("photos").remove([photo]);throw e}},
+  src:p=>sb.storage.from("photos").getPublicUrl(p).data.publicUrl,reply:(id,reply)=>q(sb.from("notes").update({reply}).eq("id",id)),tonight:({mood,song,link,season})=>q(sb.from("tonight").update({mood,song,link,season}).eq("id",1).select().single()),addNote:n=>q(sb.from("notes").insert(n)),approve:id=>q(sb.from("notes").update({approved:true}).eq("id",id)),del:async(t,id)=>{const p=t==="posts"&&S.posts.find(x=>x.id===id)?.photo;await q(sb.from(t).delete().eq("id",id));if(p)await sb.storage.from("photos").remove([p])},
   login:async(email,password)=>{await q(sb.auth.signInWithPassword({email,password}));if(!await isOwner()){await sb.auth.signOut();throw Error("not owner")}},logout:()=>sb.auth.signOut()};
 }
 async function refresh(){try{S=await store.load();draw()}catch(e){console.error(e);if(!S.posts.length)$("posts").replaceChildren(el("p","empty","Couldn't load the updates. Check your connection and refresh."));else say("Couldn't refresh just now.")}}
@@ -147,17 +167,25 @@ async function act(f,ok){try{await f();if(ok)say(ok);await refresh();return true
 const btn=(t,f,c)=>{const b=el("button",c,t);b.type="button";b.onclick=f;return b};
 const del=(t,id)=>{const b=btn("Delete",()=>{if(b.dataset.s)act(()=>store.del(t,id));else{b.dataset.s=1;b.textContent="Tap again to delete"}});return b};
 function noteEl(n,pending){const d=el("div","note");d.style.setProperty("--c",col(n));d.append(el("p","words",n.body),el("p","meta",`${n.name||"anonymous"}, room ${num(n.room)}, ${day(n.created_at).toLowerCase()} ${when(n.created_at)}`));
-  if(owner){const r=el("div","row");r.style.marginTop="10px";if(pending)r.append(btn("Let it in",()=>act(()=>store.approve(n.id),"The light is on.")));r.append(del("notes",n.id));d.append(r)}return d}
+  if(n.reply){const b=el("div","reply");b.append(el("b","","habiba"),el("p","",n.reply));d.append(b)}
+  if(owner){const r=el("div","row");r.style.marginTop="10px";if(pending)r.append(btn("Let it in",()=>act(()=>store.approve(n.id),"The light is on.")));r.append(btn(n.reply?"Edit reply":"Reply",()=>{replying=n;$("repQ").textContent=n.body;$("repT").value=n.reply||"";$("replyD").showModal()}));r.append(del("notes",n.id));d.append(r)}return d}
 function inside(){const l=S.notes.filter(n=>n.approved&&n.room===slot);$("roomH").textContent="Room "+num(slot);$("inside").replaceChildren(...(l.length?l.map(n=>noteEl(n)):[el("p","empty","Nobody's home yet. Leave a note and turn the light on.")]))}
 function draw(){
   const ok=S.notes.filter(n=>n.approved),pend=S.notes.filter(n=>!n.approved);
   [...$("rooms").children].forEach((b,i)=>{const l=ok.filter(n=>n.room===i);b.classList.toggle("on",!!l.length);b.replaceChildren();if(l.length){b.style.setProperty("--c",col(l[0]));if(l.length>1)b.append(el("b","",l.length))}b.setAttribute("aria-label",`Room ${num(i)}, ${l.length?l.length+(l.length>1?" notes":" note"):"dark"}`)});
-  const out=[];let last;for(const p of S.posts){const d=day(p.created_at);if(d!==last)out.push(el("h3","day",last=d));const a=el("article","post");a.append(el("p","words",p.body),el("p","meta",when(p.created_at)));if(owner)a.append(del("posts",p.id));out.push(a)}
+  const out=[];let last;for(const p of S.posts){const d=day(p.created_at);if(d!==last)out.push(el("h3","day",last=d));const a=el("article","post");a.append(el("p","words",p.body));if(p.photo){const m=el("img");m.src=store.src(p.photo);m.alt="Photo from this update";m.loading="lazy";a.append(m)}a.append(el("p","meta",when(p.created_at)));if(owner)a.append(del("posts",p.id));out.push(a)}
   $("posts").replaceChildren(...(out.length?out:[el("p","empty","Nothing yet tonight. The kettle's on, come back soon.")]));
   $("notes").replaceChildren(...(ok.length?ok.map(n=>noteEl(n)):[el("p","empty","All the windows are dark. Be the first light.")]));
   $("pend").replaceChildren(...(pend.length?pend.map(n=>noteEl(n,1)):[el("p","empty","No one is waiting.")]));
-  $("desk").hidden=!owner;$("door").hidden=owner;if($("room").open)inside();
+  bedside();$("desk").hidden=!owner;$("door").hidden=owner;if($("room").open)inside();
 }
+let sea;function bedside(){const t=S.tonight||{};$("radio").hidden=!(t.mood||t.song);$("moodO").textContent=t.mood?"Mood: "+t.mood:"";$("moodO").hidden=!t.mood;$("songO").hidden=!t.song;
+  const ok=/^https:\/\//i.test(t.link||""),a=el(ok?"a":"span","",t.song);if(ok){a.href=t.link;a.target="_blank";a.rel="noopener noreferrer"}$("songO").replaceChildren("Playing: ",a);
+  const now=["winter","spring","summer","autumn"][Math.floor((new Date().getMonth()+1)%12/3)],w=["winter","spring","summer","autumn"].includes(t.season)?t.season:now;
+  if(w!==sea){document.body.classList.remove("winter","spring","summer","autumn");document.body.classList.add(sea=w);const R=(a,b)=>a+Math.random()*(b-a);
+  $("sky").replaceChildren(...Array.from({length:w==="winter"?34:18},()=>{const i=el("i"),z=w==="winter"?R(3,8):w==="summer"?R(4,7):R(9,15);for(const[k,v]of Object.entries({x:R(0,100)+"%",y:R(20,75)+"%",s:z+"px",t:R(7,15)+"s",d:-R(0,15)+"s",w:R(-60,60)+"px"}))i.style.setProperty("--"+k,v);return i}))}}
+const fill=()=>{const t=S.tonight||{};for(const k of["mood","song","link"])$(k).value=t[k]||"";$("season").value=t.season||"auto"};
+async function shrink(f){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();const k=Math.min(1,(LIVE?1600:800)/Math.max(m.naturalWidth,m.naturalHeight)),c=el("canvas");c.width=Math.max(1,m.naturalWidth*k);c.height=Math.max(1,m.naturalHeight*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("photo")),"image/jpeg",.82))}finally{URL.revokeObjectURL(u)}}
 const open=i=>{slot=i;inside();$("room").showModal();$("room").scrollTop=0};
 $("rooms").append(...Array.from({length:20},(_,i)=>btn("",()=>open(i),"win")));
 $("cols").insertAdjacentHTML("beforeend",COL.map((c,i)=>`<label class="sw" style="--c:${c}"><input type="radio" name="col" id="col${i}" value="${i}" aria-label="${["Peach","Pink","Blue","Lilac","Cream"][i]}"${i?"":" checked"}><span></span></label>`).join(""));
@@ -168,18 +196,20 @@ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>b.closest("dialog
 $("leave").onclick=()=>{const free=[...Array(20).keys()].filter(i=>!S.notes.some(n=>n.room===i)),l=free.length?free:[...Array(20).keys()];open(l[Math.floor(Math.random()*l.length)])};
 let sent=0;
 $("noteF").onsubmit=async e=>{e.preventDefault();const b=e.submitter,body=$("noteT").value.trim();if(!body)return say("Write something first.");if(Date.now()-sent<20000)return say("Give it a few seconds before the next one.");
-  b.disabled=true;if(await act(()=>store.addNote({room:slot,name:$("noteN").value.trim(),body,color:+document.querySelector("[name=col]:checked").value}),"Knock knock. Your light turns on once lil dorm lets it in.")){sent=Date.now();$("noteT").value="";$("room").close()}b.disabled=false};
-$("postF").onsubmit=async e=>{e.preventDefault();const b=e.submitter,v=$("postT").value.trim();if(!v)return;b.disabled=true;if(await act(()=>store.addPost(v),"Posted."))$("postT").value="";b.disabled=false};
-$("door").onclick=()=>{if(LIVE)$("login").showModal();else{owner=true;draw();$("desk").scrollIntoView()}};
+  b.disabled=true;if(await act(()=>store.addNote({room:slot,name:$("noteN").value.trim(),body,color:+document.querySelector("[name=col]:checked").value}),"Knock knock. Your light turns on once she lets it in.")){sent=Date.now();$("noteT").value="";$("room").close()}b.disabled=false};
+$("postF").onsubmit=async e=>{e.preventDefault();const b=e.submitter,v=$("postT").value.trim();if(!v)return;b.disabled=true;const f=$("photo").files[0];let pic;if(f)try{pic=await shrink(f)}catch{b.disabled=false;return say("That photo couldn't be opened. Try a JPG or PNG.")}if(await act(()=>store.addPost(v,pic),"Posted.")){$("postT").value="";$("photo").value=""}b.disabled=false};
+$("tonF").onsubmit=async e=>{e.preventDefault();const b=e.submitter,t={season:$("season").value};for(const k of["mood","song","link"])t[k]=$(k).value.trim();if(t.link&&!/^https:\/\//i.test(t.link))return say("The song link needs to start with https://");b.disabled=true;await act(()=>store.tonight(t),"Saved.");b.disabled=false};
+$("repF").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;if(await act(()=>store.reply(replying.id,$("repT").value.trim()),"Reply saved."))$("replyD").close();b.disabled=false};
+$("door").onclick=()=>{if(LIVE)$("login").showModal();else{owner=true;draw();fill();$("desk").scrollIntoView()}};
 $("out").onclick=async()=>{owner=false;if(LIVE)await store.logout();refresh()};
-$("logF").onsubmit=async e=>{e.preventDefault();try{await store.login($("em").value,$("pw").value);owner=true;$("login").close();await refresh();$("desk").scrollIntoView()}catch{say("That email or password didn't work.")}$("pw").value=""};
+$("logF").onsubmit=async e=>{e.preventDefault();try{await store.login($("em").value,$("pw").value);owner=true;$("login").close();await refresh();fill();$("desk").scrollIntoView()}catch(e){say(e.message==="not owner"?"Right password, but this email isn't set as the owner in Supabase.":"That email or password didn't work.")}$("pw").value=""};
 $("dimB").onclick=()=>$("dimB").setAttribute("aria-pressed",document.body.classList.toggle("dim"));
 let ac,gain;$("rainB").onclick=()=>{const on=document.body.classList.toggle("rain");$("rainB").setAttribute("aria-pressed",on);
   try{if(!ac){ac=new AudioContext();const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=(v+.04*(Math.random()*2-1))/1.02;d[i]=v*2.6+(Math.random()*2-1)*.05}const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.loop=true;f.type="lowpass";f.frequency.value=2200;gain=ac.createGain();gain.gain.value=0;s.connect(f).connect(gain).connect(ac.destination);s.start()}
   ac.resume();gain.gain.setTargetAtTime(on?.35:0,ac.currentTime,.5)}catch(e){console.error(e)}};
 let pc=0,pt;const pet=()=>{$("purr").textContent=["purrr","mrrp?","five more minutes","zzz"][pc++%4];clearTimeout(pt);pt=setTimeout(()=>$("purr").textContent="",1800)};
 $("cat").onclick=pet;$("cat").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pet()}};
-(async()=>{$("preview").hidden=LIVE;try{store=LIVE?await live():local();await refresh()}catch(e){console.error(e);$("posts").replaceChildren(el("p","empty","Couldn't reach the dorm. Refresh to try again."))}})();
+(async()=>{$("preview").hidden=LIVE;try{store=LIVE?await live():local();await refresh();if(owner)fill()}catch(e){console.error(e);$("posts").replaceChildren(el("p","empty","Couldn't reach the dorm. Refresh to try again."))}})();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,ids=['noteT','noteN','postT'];addEventListener('input',()=>h?.snapshot(()=>({f:ids.map(i=>[i,v($(i))])})),true);h?.ready(d=>d.f?.forEach(([i,b])=>{if(b)$(i).value=b}))</script>
